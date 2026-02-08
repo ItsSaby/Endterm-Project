@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuraqKorpe | Социальная сеть</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">QuraqKorpe</div>
+    <div class="logo-subtitle">Социальная сеть</div>
+
+    <ul class="nav-menu">
+        <li class="nav-item">
+            <a href="#" class="nav-link active" onclick="navigate('home', this)">
+                <i class="fa-solid fa-house"></i> Все публикации
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="navigate('create', this)">
+                <i class="fa-solid fa-plus"></i> Добавить пост
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="triggerStoryUpload()">
+                <i class="fa-solid fa-video"></i> Добавить сторис
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="navigate('profile', this)">
+                <i class="fa-regular fa-user"></i> Мой профиль
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="navigate('admin', this)">
+                <i class="fa-solid fa-shield-halved"></i> Админ панель
+            </a>
+        </li>
+    </ul>
+
+    <a href="#" class="nav-link logout-btn">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Выход
+    </a>
+</nav>
+
+<main class="main-content">
+
+    <input type="file" id="media-upload" accept="image/*,video/*" style="display: none;" onchange="handleMediaSelect(this)">
+    <input type="file" id="story-upload" accept="image/*" style="display: none;" onchange="handleStorySelect(this)">
+
+    <div id="home" class="section-view active">
+
+        <div class="card">
+            <div class="stories-header">Истории</div>
+            <div class="stories-row" id="stories-container">
+                <div class="story-item story-add" onclick="triggerStoryUpload()">
+                    <div class="story-circle" style="background: #F0F2F5;">+</div>
+                    <span class="story-name">Добавить</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-circle"><img src="https://i.pravatar.cc/150?img=5" alt="User"></div>
+                    <span class="story-name">Айгерим</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-circle"><img src="https://i.pravatar.cc/150?img=11" alt="User"></div>
+                    <span class="story-name">Арман</span>
+                </div>
+                <div class="story-item">
+                    <div class="story-circle"><img src="https://i.pravatar.cc/150?img=9" alt="User"></div>
+                    <span class="story-name">Дана</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="feed-container">
+            <article class="card">
+                <div class="post-header">
+                    <div style="display: flex; align-items: center;">
+                        <img src="https://i.pravatar.cc/150?img=12" class="avatar-small" alt="Erkin">
+                        <div class="post-author-info">
+                            <h4>Мирас</h4>
+                            <span>@miras08 • 2 часа назад</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-ellipsis" style="color: #aaa; cursor: pointer;"></i>
+                </div>
+                <div class="post-text">
+                    Тестовый пост для сайта QuraqKorpe! 🚀 Теперь тестируем фронтенд.
+                </div>
+                <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="post-image" alt="Code">
+
+                <div class="post-footer">
+                    <button class="like-btn" onclick="toggleLike(this)">
+                        <i class="fa-regular fa-heart"></i> <span>Нравится</span>
+                    </button>
+                    <button class="comment-btn">
+                        <i class="fa-regular fa-comment"></i> <span>Комментарий</span>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <div id="create" class="section-view">
+        <div class="card">
+            <h2>Создание публикации</h2>
+            <br>
+            <div class="create-post-row">
+                <img src="https://i.pravatar.cc/150?img=12" class="avatar-small" alt="Me">
+                <input type="text" class="post-input" id="quick-post-text" placeholder="О чем вы думаете?">
+            </div>
+
+            <div id="media-preview-container" style="display: none; margin-bottom: 15px; position: relative;">
+                <button class="btn-remove-media" onclick="clearMedia()">✖</button>
+                <div id="media-preview-content"></div>
+            </div>
+
+            <div class="post-actions">
+                <div class="action-btns">
+                    <button onclick="triggerMediaUpload('image')"><i class="fa-regular fa-image" style="color: #4CAF50;"></i> Фото</button>
+                    <button onclick="triggerMediaUpload('video')"><i class="fa-solid fa-video" style="color: #F44336;"></i> Видео</button>
+                </div>
+                <button class="btn-primary" onclick="publishPost()">Опубликовать</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile" class="section-view">
+        <div class="card" style="text-align: center;">
+            <img src="https://i.pravatar.cc/150?img=12" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px;">
+            <h2>Мирас (Вы)</h2>
+            <p style="color: grey;">Java Developer | QuraqKorpe Admin</p>
+            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 30px;">
+                <div><b id="posts-count">1</b><br>Постов</div>
+                <div><b>2.5k</b><br>Подписчиков</div>
+                <div><b>300</b><br>Подписок</div>
+            </div>
+        </div>
+        <div id="my-posts-container"></div>
+    </div>
+
+    <div id="admin" class="section-view">
+        <div class="card">
+            <h2>Управление пользователями (DB)</h2>
+            <div class="admin-form">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="userName" class="form-control" placeholder="Имя">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" class="form-control" placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label>Роль</label>
+                    <select id="userRole" class="form-control">
+                        <option value="User">Пользователь</option>
+                        <option value="Admin">Админ</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="saveUserDB()">Сохранить</button>
+            </div>
+            <table class="users-table">
+                <thead><tr><th>ID</th><th>Пользователь</th><th>Роль</th><th>Действия</th></tr></thead>
+                <tbody id="users-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

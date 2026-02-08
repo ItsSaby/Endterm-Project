@@ -1,0 +1,29 @@
+### GET all profiles
+GET http://localhost:8080/profiles
+
+###
+
+### CREATE profile
+POST http://localhost:8080/profiles
+Content-Type: application/json
+
+{
+  "username": "miras",
+  "email": "miras@mail.com"
+}
+
+###
+
+### UPDATE profile
+PUT http://localhost:8080/profiles/1
+Content-Type: application/json
+
+{
+  "username": "miras_updated",
+  "email": "new@mail.com"
+}
+
+###
+
+### DELETE profile
+DELETE http://localhost:8080/profiles/1

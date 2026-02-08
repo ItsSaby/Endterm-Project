@@ -1,0 +1,86 @@
+
+:root {
+    --primary-color: #6C5DD3;
+    --primary-hover: #5a4cb4;
+    --bg-color: #F0F2F5;
+    --card-bg: #FFFFFF;
+    --sidebar-bg: #FFFFFF;
+    --text-main: #11142D;
+    --text-secondary: #808191;
+    --accent-red: #FF754C;
+    --story-gradient: linear-gradient(45deg, #FFC107, #F44336, #9C27B0);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background-color: #6C5DD3; color: var(--text-main); height: 100vh; overflow: hidden; display: flex; }
+
+/* Сайдбар */
+.sidebar { width: 280px; background: var(--sidebar-bg); height: 100%; padding: 30px; display: flex; flex-direction: column; border-top-right-radius: 40px; border-bottom-right-radius: 40px; z-index: 10; }
+.logo { font-size: 24px; font-weight: 800; color: var(--primary-color); margin-bottom: 5px; }
+.logo-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 40px; }
+.nav-menu { list-style: none; flex-grow: 1; }
+.nav-item { margin-bottom: 15px; }
+.nav-link { display: flex; align-items: center; text-decoration: none; color: var(--text-secondary); font-weight: 600; padding: 14px 20px; border-radius: 16px; transition: all 0.3s ease; cursor: pointer; }
+.nav-link i { margin-right: 15px; font-size: 18px; width: 20px; text-align: center; }
+.nav-link.active { background-color: var(--primary-color); color: white; box-shadow: 0 10px 20px rgba(108, 93, 211, 0.3); }
+.nav-link:hover:not(.active) { background-color: #f7f7f7; color: var(--primary-color); }
+.logout-btn { color: var(--accent-red); }
+
+/* Контент */
+.main-content { flex-grow: 1; padding: 40px; overflow-y: auto; background-color: #6C5DD3; }
+.card { background: var(--card-bg); border-radius: 24px; padding: 25px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); max-width: 800px; margin-left: auto; margin-right: auto; }
+
+/* Сторис */
+.stories-header { font-weight: 700; margin-bottom: 20px; font-size: 18px; }
+.stories-row { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+.stories-row::-webkit-scrollbar { display: none; }
+.story-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; min-width: 70px; }
+.story-circle { width: 65px; height: 65px; border-radius: 50%; padding: 3px; background: var(--story-gradient); margin-bottom: 8px; position: relative; }
+.story-circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid white; }
+.story-add .story-circle { background: #E4E4E4; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--primary-color); padding: 0; }
+.story-name { font-size: 12px; font-weight: 500; color: var(--text-main); }
+
+/* Создание поста */
+.create-post-row { display: flex; align-items: center; margin-bottom: 20px; }
+.avatar-small { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-right: 15px; }
+.post-input { flex-grow: 1; background: #F8F8F8; border: 1px solid transparent; border-radius: 12px; padding: 12px 15px; font-family: inherit; outline: none; transition: 0.3s; }
+.post-input:focus { background: white; border-color: var(--primary-color); }
+.post-actions { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding-top: 15px; }
+.action-btns button { background: none; border: none; cursor: pointer; font-weight: 600; color: var(--text-secondary); margin-right: 15px; display: inline-flex; align-items: center; gap: 8px; }
+.action-btns button:hover { color: var(--primary-color); }
+.btn-primary { background: var(--primary-color); color: white; border: none; padding: 10px 25px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+/* Предпросмотр медиа */
+#media-preview-content img, #media-preview-content video { max-width: 100%; max-height: 300px; border-radius: 12px; }
+.btn-remove-media { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; }
+
+/* Лента */
+.post-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+.post-author-info h4 { font-size: 16px; margin-bottom: 2px; }
+.post-author-info span { font-size: 13px; color: var(--text-secondary); }
+.post-text { margin-bottom: 15px; line-height: 1.5; color: #444; }
+.post-image { width: 100%; border-radius: 16px; margin-bottom: 15px; display: block; }
+
+/* Лайки и футер поста */
+.post-footer { display: flex; align-items: center; gap: 20px; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+.post-footer button { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; font-weight: 600; transition: 0.2s; }
+.post-footer button:hover { color: var(--text-main); }
+/* Активный лайк */
+.like-btn.liked i { color: #F44336; font-weight: 900; }
+.like-btn.liked span { color: #F44336; }
+
+/* Навигация */
+.section-view { display: none; }
+.section-view.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Админка */
+.admin-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; margin-bottom: 20px; align-items: end; }
+.form-group label { display: block; font-size: 12px; margin-bottom: 5px; color: var(--text-secondary); }
+.form-control { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; }
+.users-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.users-table th, .users-table td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+.users-table th { color: var(--text-secondary); font-size: 12px; text-transform: uppercase; }
+.btn-delete { background: #ffe0e0; color: #d32f2f; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; margin-left: 5px; }
+.btn-edit { background: #e0e7ff; color: var(--primary-color); border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
